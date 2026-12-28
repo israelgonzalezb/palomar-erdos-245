@@ -29,7 +29,7 @@ sources:
       - name: "Thomas Bloom"
         role: "editor"
     id: "https://www.erdosproblems.com/245"
-    type: "web post"
+    type: "web discussion"
     location: "https://www.erdosproblems.com/245"
     relationship: "independently-proves"
     note: >-
@@ -49,7 +49,7 @@ sources:
       Lean proof verifies the >= 2 bound elementarily.
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/245.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/245.lean"
     relationship: "adapts"
     note: >-
       Challenge.lean preserves the upstream theorem signature

@@ -1,0 +1,33 @@
+name: Palomar preflight
+
+# Predictive mechanical preflight using Palomar's official reusable verifier.
+# The reusable workflow itself is triggered only by workflow_call / workflow_dispatch
+# in PalomarRegistry/PalomarSubmission; this caller supplies the events below.
+# Pin `uses` and `pipeline_commit` to the same full PalomarSubmission commit.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      # Palomar fetches a public commit. On pull_request, github.sha is a merge
+      # commit; the head SHA is the branch commit that will be submitted.
+      commit: ${{ github.event.pull_request.head.sha || github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
